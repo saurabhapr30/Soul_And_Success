@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, type CSSProperties } from 'react';
 import { SEOHead } from '@/components/ui';
 import { OptimizedImage } from '@/components/ui/OptimizedImage';
 import signatureImg from '@/assets/signature.png';
@@ -20,25 +20,13 @@ export function ContactPage() {
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
-    const updateScale = () => {
-      if (containerRef.current) {
-        const width = containerRef.current.offsetWidth;
-        if (width >= 1024) {
-          setScale(width / 1920);
-        } else {
-          setScale(1);
-        }
-      }
-    };
+    const container = containerRef.current;
+    if (!container) return;
 
-    const resizeObserver = new ResizeObserver(updateScale);
-    if (containerRef.current) {
-      resizeObserver.observe(containerRef.current);
-    }
-
-    // Initial scale
-    updateScale();
-
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      setScale(entry.contentRect.width / 1920);
+    });
+    resizeObserver.observe(container);
     return () => resizeObserver.disconnect();
   }, []);
 
@@ -72,10 +60,7 @@ export function ContactPage() {
       <main className="contact-page" ref={containerRef}>
         <div
           className="contact-page-inner"
-          style={{
-            transform: scale !== 1 ? `scale(${scale})` : 'none',
-            transformOrigin: 'top left'
-          }}
+          style={{ '--contact-scale': scale } as CSSProperties}
         >
 
           {/* Watermark */}

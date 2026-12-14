@@ -866,7 +866,95 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (768px <= width < 1440px) {
+  .about-hero {
+    padding-top: 96px;
+  }
+
+  .about-hero__container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    width: min(100% - 48px, 1280px);
+    height: auto;
+  }
+
+  .about-hero__content {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    text-align: center;
+  }
+
+  .about-hero__signature,
+  .about-hero__line,
+  .about-hero__title,
+  .about-hero__subtitle {
+    position: static;
+  }
+
+  .about-hero__signature {
+    width: min(100%, 364px);
+    height: auto;
+  }
+
+  .about-hero__title,
+  .about-hero__subtitle {
+    width: auto;
+    height: auto;
+    line-height: 1.4;
+  }
+
+  .about-hero__image-wrapper {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    width: 100%;
+    height: clamp(380px, 46vw, 660px);
+  }
+
+  .about-hero__image {
+    object-position: 75% bottom;
+  }
+
+  .about-certifications__track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(100% - 48px, 1280px);
+    padding: 0;
+  }
+
+  .about-certifications__wrapper {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-certifications__wrapper[aria-hidden="true"] {
+    display: none;
+  }
+
+  .about-certifications__card {
+    width: 100%;
+    object-fit: contain;
+    transform: none;
+  }
+
+  .about-founder__heading {
+    margin-top: 0;
+  }
+}
+
+@media (768px <= width < 1024px) {
+  .about-certifications__track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 768px) {
   .about-hero {
     padding-top: clamp(84px, 12vw, 100px);
     padding-bottom: 0;

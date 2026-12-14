@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '@/constants';
-import { useScrollPosition, useIsMobile, useLockBodyScroll } from '@/hooks';
+import { useScrollPosition, useMediaQuery, useLockBodyScroll } from '@/hooks';
 import { cn } from '@/utils';
 import { useCart } from '@/context/CartContext';
 import logoImg from '@/assets/logo.jpg';
@@ -14,11 +14,15 @@ import './Navbar.css';
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { isScrolled } = useScrollPosition(50);
-  const isMobile = useIsMobile();
+  const isMobile = useMediaQuery('(width < 1100px)');
   const location = useLocation();
   const { getItemCount } = useCart();
 
-  useLockBodyScroll(isMobileMenuOpen);
+  useLockBodyScroll(isMobile && isMobileMenuOpen);
+
+  useEffect(() => {
+    if (!isMobile) setIsMobileMenuOpen(false);
+  }, [isMobile]);
 
   const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
@@ -99,6 +103,7 @@ export function Navbar() {
             
             {/* Drawer */}
             <div
+              inert={!isMobileMenuOpen}
               className={cn(
                 'navbar__mobile-menu',
                 isMobileMenuOpen && 'navbar__mobile-menu--open'

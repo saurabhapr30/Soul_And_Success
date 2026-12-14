@@ -373,7 +373,7 @@
 /* RESPONSIVE ADAPTATION (Below 1440px)               */
 /* ================================================== */
 
-@media (max-width: 1439px) {
+@media (width < 1440px) {
   .services-page {
     width: 100%;
     min-width: 0;
@@ -473,7 +473,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .services-page {
     padding-top: 96px;
   }

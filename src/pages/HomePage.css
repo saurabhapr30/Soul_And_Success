@@ -1190,8 +1190,8 @@
 .home-youtube {
   position: absolute;
   top: 4048px;
-  left: calc(50% - 1920px / 2);
-  width: 1920px;
+  left: 0;
+  width: 100%;
   height: 368px;
   /* Fills exactly the gap between Blogs and CTA */
   display: flex;
@@ -1681,10 +1681,10 @@
 
 
 /* ================================================== */
-/* RESPONSIVE ADAPTATION (Below 1440px)               */
+/* SMALL SCREEN LAYOUT                                 */
 /* ================================================== */
 
-@media (max-width: 1439px) {
+@media (width < 768px) {
   .home-container {
     min-height: auto !important;
   }
@@ -2037,7 +2037,7 @@
 /* ================================================== */
 /* MOBILE SPECIFIC TWEAKS (< 768px)                     */
 /* ================================================== */
-@media (max-width: 767px) {
+@media (width < 768px) {
 
   .home-section-2__grid,
   .home-section-4__grid {
@@ -2065,7 +2065,7 @@
 /* ================================================== */
 /* 1440px - 1919px SURGICAL ADAPTATION                */
 /* ================================================== */
-@media (min-width: 1440px) and (max-width: 1919px) {
+@media (1440px <= width < 1920px) {
 
   /* Prevent the 1920px centering container from causing body overflow */
   .home-section-inner-1920 {
@@ -2080,10 +2080,10 @@
 }
 
 /* ================================================== */
-/* RESPONSIVE ADAPTATION (Below 1440px)               */
+/* SMALL SCREEN LAYOUT                                 */
 /* ================================================== */
 
-@media (max-width: 1439px) {
+@media (width < 768px) {
   .home-container {
     min-height: auto !important;
   }
@@ -2825,7 +2825,7 @@
 /* ================================================== */
 /* MOBILE SPECIFIC TWEAKS (< 768px)                     */
 /* ================================================== */
-@media (max-width: 767px) {
+@media (width < 768px) {
 
   /* --- HERO SECTION MOBILE REDESIGN --- */
   .home-hero {
@@ -3300,5 +3300,401 @@
   .home-youtube__pills {
     flex-direction: column;
     align-items: center;
+  }
+}
+/* Tablet and compact desktop */
+@media (768px <= width < 1440px) {
+  .home-page {
+    --home-gutter: clamp(24px, 4vw, 56px);
+    --home-section-padding: clamp(48px, 6vw, 88px);
+    --home-content-width: min(100% - 2 * var(--home-gutter), 1232px);
+  }
+
+  .home-container {
+    min-height: 0;
+  }
+
+  .home-bg {
+    height: 100%;
+  }
+
+  .home-hero,
+  .home-section-2,
+  .home-section-3,
+  .home-section-4,
+  .home-section-blog,
+  .home-youtube,
+  .home-section-6,
+  .home-section-7 {
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+
+  .home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: 'portrait intro' 'signature intro';
+    column-gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+    width: var(--home-content-width);
+    margin-inline: auto;
+    padding-block: 110px 36px;
+  }
+
+  .home-hero__image-wrapper,
+  .home-hero__signature-block,
+  .home-hero__signature-subtitle,
+  .home-hero__text-block {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  .home-hero__image-wrapper {
+    grid-area: portrait;
+    height: clamp(330px, 41vw, 570px);
+  }
+
+  .home-hero__image {
+    object-position: left bottom;
+  }
+
+  .home-hero__signature-block {
+    grid-area: signature;
+    margin-top: -12px;
+  }
+
+  .home-hero__signature-subtitle {
+    margin-top: 4px;
+  }
+
+  .home-hero__text-block {
+    grid-area: intro;
+    gap: clamp(12px, 1.8vw, 24px);
+  }
+
+  .home-hero__title {
+    font-size: clamp(40px, 5.35vw, 76px);
+    line-height: 1.08;
+  }
+
+  .home-hero__actions {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 0;
+  }
+
+  .home-hero__actions button {
+    width: auto;
+    min-height: 48px;
+    height: auto;
+    padding: 10px 18px;
+  }
+
+  .home-section-2,
+  .home-section-3,
+  .home-section-4 {
+    padding-block: var(--home-section-padding);
+  }
+
+  .home-section-2__container,
+  .home-section-3__group,
+  .home-section-4__container,
+  .home-podcast-card,
+  .home-section-blog,
+  .home-youtube,
+  .home-section-6 {
+    width: var(--home-content-width);
+    margin-inline: auto;
+  }
+
+  .home-section-2__content {
+    position: static;
+  }
+
+  .home-section-2__title {
+    font-size: clamp(42px, 5vw, 64px);
+  }
+
+  .home-section-2__grid {
+    margin-top: clamp(28px, 4vw, 56px);
+  }
+
+  .home-section-2__column {
+    min-width: 0;
+    padding-inline: clamp(6px, 1vw, 16px);
+  }
+
+  .home-section-inner-1920 {
+    position: static;
+    width: 100%;
+    height: auto;
+    transform: none;
+  }
+
+  .home-section-3__group {
+    position: relative;
+    inset: auto;
+    height: auto;
+    max-width: 1101px;
+    transform: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 16px clamp(16px, 3vw, 48px);
+    align-items: center;
+    padding: clamp(28px, 5vw, 72px);
+    border-radius: clamp(24px, 4vw, 60px);
+  }
+
+  .home-section-3__label,
+  .home-section-3__script,
+  .home-section-3__subtitle,
+  .home-section-3__bio,
+  .home-section-3__cta {
+    position: static;
+    grid-column: 1;
+  }
+
+  .home-section-3__portrait {
+    position: static;
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    object-fit: cover;
+    object-position: 90% center;
+  }
+
+  .home-section-3__script,
+  .home-section-3__bio {
+    width: auto;
+    height: auto;
+  }
+
+  .home-section-3__script {
+    font-size: clamp(48px, 6vw, 82px);
+    line-height: 1.05;
+  }
+
+  .home-section-3__subtitle {
+    font-size: clamp(26px, 3.2vw, 42px);
+  }
+
+  .home-section-4 {
+    flex-direction: column;
+  }
+
+  .home-section-4__container {
+    height: auto;
+    padding: 0;
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  .home-section-4__title,
+  .home-section-4__divider {
+    width: auto;
+    height: auto;
+  }
+
+  .home-section-4__grid {
+    width: 100%;
+    height: auto;
+    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  .home-section-4__card {
+    flex: 1 1 240px;
+    max-width: 395px;
+    height: auto;
+  }
+
+  .home-section-4__card-img-wrapper {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 393 / 294.48;
+  }
+
+  .home-section-4__card-content {
+    flex: 1;
+    width: 100%;
+    height: auto;
+    padding: clamp(16px, 2vw, 24px);
+    gap: 8px;
+  }
+
+  .home-section-4__cta {
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .home-section-4__cta-pill {
+    width: auto;
+    min-height: 38px;
+    height: auto;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .home-section-4__cta-arrow {
+    position: static;
+  }
+
+  .home-podcast-card {
+    position: static;
+    height: auto;
+    margin-top: var(--home-section-padding);
+    padding: clamp(24px, 4vw, 56px);
+    gap: clamp(16px, 3vw, 36px);
+  }
+
+  .home-podcast-card__socials {
+    flex: 1 1 440px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .home-podcast-card__social {
+    width: auto;
+    min-height: 116px;
+    height: auto;
+    padding: 8px 4px;
+  }
+
+  .home-section-blog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-areas: 'heading post' 'controls controls';
+    align-items: center;
+    justify-items: center;
+    gap: 20px;
+    padding: clamp(24px, 5vw, 64px);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .home-section-blog__overlay,
+  .home-section-blog__panel,
+  .home-section-blog__read-more,
+  .home-section-blog__dots {
+    position: static;
+    transform: none;
+  }
+
+  .home-section-blog__overlay {
+    grid-area: heading;
+    width: 100%;
+    max-width: 299px;
+    height: auto;
+  }
+
+  .home-section-blog__panel {
+    grid-area: post;
+    width: 100%;
+    height: auto;
+    padding: clamp(20px, 4vw, 52px);
+    overflow-wrap: anywhere;
+  }
+
+  .home-section-blog__panel-title {
+    font-size: clamp(28px, 3.6vw, 48px);
+    line-height: 1.12;
+  }
+
+  .home-section-blog__read-more {
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .home-section-blog__dots {
+    grid-area: controls;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .home-section-blog__arrow {
+    inset: auto;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    background: #FFFDF9;
+  }
+
+  .home-section-blog__arrow--left {
+    left: 8px;
+  }
+
+  .home-section-blog__arrow--right {
+    right: 8px;
+  }
+
+  .home-youtube {
+    padding-block: var(--home-section-padding);
+  }
+
+  .home-youtube__pills {
+    width: 100%;
+    gap: clamp(12px, 2vw, 32px);
+  }
+
+  .home-youtube__pill {
+    flex: 1;
+    max-width: 380px;
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+
+  .home-youtube__text {
+    font-size: clamp(22px, 3vw, 38px);
+  }
+
+  .home-section-6 {
+    flex-wrap: wrap;
+    padding: clamp(24px, 4vw, 48px);
+    gap: clamp(16px, 2vw, 32px);
+    margin-bottom: var(--home-section-padding);
+  }
+
+  .home-section-6__text-block {
+    flex-basis: 280px;
+  }
+
+  .home-section-6__title {
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.2;
+  }
+
+  .home-section-6__desc {
+    font-size: clamp(14px, 1.6vw, 20px);
+    line-height: 1.4;
+  }
+
+  .home-section-7__top {
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  }
+
+  .home-section-7__middle {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 2fr) auto;
+  }
+
+  .home-section-7__contact,
+  .home-section-7__whatsapp {
+    grid-column: auto;
+  }
+
+  .home-section-7__subscribe-form {
+    max-width: 100%;
+  }
+
+  .home-section-7__subscribe-input {
+    min-width: 0;
+  }
+
+  .home-section-7__subscribe-btn {
+    flex-shrink: 0;
   }
 }

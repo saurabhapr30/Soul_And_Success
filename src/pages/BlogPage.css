@@ -98,6 +98,7 @@
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
@@ -105,17 +106,18 @@
 
 .blog-page__categories-list {
   display: flex;
-  flex-wrap: nowrap;
+  flex: 1 1 min(100%, 440px);
+  min-width: 0;
+  flex-wrap: wrap;
   gap: 16px 24px;
   list-style: none;
   padding: 0;
   margin: 0;
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: clamp(16px, 1.5vw, 14px);
+  font-size: clamp(14px, 1.15vw, 16px);
   line-height: 1.7;
   color: #000000;
-  white-space: nowrap;
 }
 
 .blog-page__category-btn {
@@ -127,6 +129,7 @@
   color: inherit;
   cursor: pointer;
   transition: opacity 0.3s ease;
+  overflow-wrap: anywhere;
 }
 
 .blog-page__category-btn:hover,
@@ -140,6 +143,7 @@
 .blog-page__search-form {
   position: relative;
   width: 283px;
+  max-width: 100%;
   flex-shrink: 0;
 }
 
@@ -228,11 +232,16 @@
   justify-content: center;
 }
 
+.blog-page__grid-container {
+  width: 100%;
+  max-width: 1280px;
+}
+
 .blog-page__grid {
   width: 100%;
   max-width: 1280px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
 }
 
@@ -325,11 +334,47 @@
 /* --- Responsive Adjustments --- */
 @media (max-width: 1200px) {
   .blog-page__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 768px) {
+@media (768px <= width < 1440px) {
+  .blog-page__hero {
+    padding-top: 96px;
+  }
+
+  .blog-page__hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .blog-page__hero-text {
+    margin-top: 0;
+    padding-block: 24px;
+  }
+
+  .blog-page__hero-title {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+    font-size: clamp(42px, 5vw, 72px);
+  }
+
+  .blog-page__hero-subtitle {
+    font-size: clamp(15px, 1.6vw, 20px);
+  }
+
+  .blog-page__hero-image {
+    position: static;
+    width: 100%;
+    height: clamp(340px, 42vw, 580px);
+    object-fit: cover;
+    object-position: 74% bottom;
+  }
+}
+
+@media (width < 768px) {
   .blog-page__hero {
     padding-top: 96px;
     padding-bottom: 0;
@@ -418,7 +463,7 @@
 
   .blog-page__categories-list {
     display: flex;
-    flex-wrap: wrap !important;
+    flex: none;
     justify-content: center;
     align-items: center;
     width: 100%;
@@ -639,6 +684,7 @@
 
   .blog-page__grid-container {
     width: min(100% - 120px, 1320px);
+    max-width: none;
     margin: 0 auto;
   }
 

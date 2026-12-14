@@ -12,9 +12,9 @@
 }
 
 /* -------------------------------------------------- */
-/* DESKTOP LAYOUT (>= 1024px)                         */
+/* DESKTOP LAYOUT (>= 1440px)                         */
 /* -------------------------------------------------- */
-@media (min-width: 1024px) {
+@media (width >= 1440px) {
   .contact-page {
     width: 100%;
     /* Maintain the exact scale ratio of the 1920x1450 canvas */
@@ -31,6 +31,8 @@
     width: 1920px;
     height: 1450px;
     margin: 0;
+    transform: scale(var(--contact-scale));
+    transform-origin: top left;
   }
 
   .contact-page__hero-row {
@@ -269,9 +271,9 @@
 }
 
 /* -------------------------------------------------- */
-/* RESPONSIVE LAYOUT (< 1024px)                       */
+/* RESPONSIVE LAYOUT (< 1440px)                       */
 /* -------------------------------------------------- */
-@media (max-width: 1023px) {
+@media (width < 1440px) {
   .contact-page {
     min-height: auto;
     background: #FFFFFF;
@@ -304,7 +306,7 @@
   }
 
   .contact-page__intro {
-    flex: 1 1 56%;
+    flex: 1;
     max-width: 58%;
     display: flex;
     flex-direction: column;
@@ -444,6 +446,34 @@
 
   .contact-page__details p {
     margin: 0 0 10px 0;
+  }
+}
+
+@media (768px <= width < 1440px) {
+  .contact-page-inner {
+    padding: 112px 24px 56px;
+    gap: 36px;
+  }
+
+  .contact-page__intro-heading {
+    font-size: clamp(36px, 4.5vw, 58px);
+  }
+
+  .contact-page__intro-body,
+  .contact-page__input,
+  .contact-page__textarea {
+    font-size: 16px;
+  }
+
+  .contact-page__form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-page__input--email,
+  .contact-page__textarea,
+  .contact-page__submit {
+    grid-column: 1 / -1;
   }
 }
 
