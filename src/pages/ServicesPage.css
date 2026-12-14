@@ -9,25 +9,33 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 110px;
 }
 
 /* ================================================== */
 /* HERO SECTION                                         */
 /* ================================================== */
 
+.services-page__intro {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: calc(100vh - var(--services-promo-height, 0px));
+  height: calc(100dvh - var(--services-promo-height, 0px));
+  padding-top: clamp(0px, 33dvh - var(--services-promo-height, 0px), 110px);
+}
+
 .services-page__hero {
-  width: 1920px;
-  height: 1147px;
   position: relative;
-  z-index: 1;
+  overflow: hidden;
 }
 
 .services-page__hero-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center bottom;
 }
 
 /* ================================================== */
@@ -37,7 +45,8 @@
 .services-page__banner {
   width: 100%;
   max-width: 1920px;
-  height: 200px;
+  min-height: clamp(48px, 18dvh, 200px);
+  padding-block: 8px;
   position: relative;
   display: flex;
   align-items: center;
@@ -93,10 +102,10 @@
   -webkit-text-stroke-width: 2px;
   -webkit-text-stroke-color: #FFF;
   font-family: 'Iansui', var(--font-display-primary);
-  font-size: 76px;
+  font-size: clamp(28px, min(6vw, 10dvh), 76px);
   font-style: normal;
   font-weight: 300;
-  line-height: 38px;
+  line-height: 1.1;
   letter-spacing: -0.72px;
   text-transform: capitalize;
   margin: 0;
@@ -381,44 +390,11 @@
     overflow: hidden;
   }
 
-  /* Retain starry hero but allow background positioning to tune */
-  .services-page__hero {
-    width: 100%;
-    height: clamp(300px, 40vw, 500px);
-    position: relative;
-  }
-
-  .services-page__hero-img {
-    object-position: center bottom;
-  }
-
-  /* Banner section */
-  .services-page__banner {
-    position: relative;
-    width: 100%;
-    height: clamp(200px, 20vw, 300px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
   .services-page__banner-content {
     width: 100%;
     max-width: 1000px;
     padding-inline: 24px;
     box-sizing: border-box;
-  }
-
-  .services-page__banner-title {
-    font-size: clamp(32px, 6vw, 68px);
-    white-space: nowrap;
-    text-align: center;
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    width: auto !important;
-    height: auto !important;
-    border: none !important;
   }
 
   /* Ensure lines don't break width */
@@ -474,20 +450,12 @@
 }
 
 @media (width < 768px) {
-  .services-page {
-    padding-top: 96px;
-  }
-
-  .services-page__hero {
-    height: 260px;
-  }
-
-  .services-page__banner {
-    height: 140px;
+  .services-page__intro {
+    padding-top: clamp(0px, 33dvh - var(--services-promo-height, 0px), 96px);
   }
 
   .services-page__banner-title {
-    font-size: clamp(28px, 8vw, 48px);
+    font-size: clamp(24px, min(8vw, 10dvh), 48px);
     -webkit-text-stroke-width: 1px;
   }
 

@@ -144,6 +144,7 @@
   flex-direction: column;
   gap: 8px;
   max-width: 340px;
+  min-width: 0;
   flex: 0 0 auto;
 }
 
@@ -171,11 +172,12 @@
   background: #FFFFFF;
   border-radius: 6px;
   padding: 4px;
-  width: 300px;
+  width: min(100%, 300px);
 }
 
 .site-footer__subscribe-input {
   flex: 1;
+  min-width: 0;
   height: 36px;
   padding: 0 12px;
   background: transparent;
@@ -193,6 +195,7 @@
 
 .site-footer__subscribe-btn {
   width: 44px;
+  flex-shrink: 0;
   height: 36px;
   display: flex;
   align-items: center;

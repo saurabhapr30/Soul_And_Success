@@ -23,7 +23,9 @@ export function RootLayout() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <PromoBanner />
+      <div className="app-layout__promo">
+        <PromoBanner />
+      </div>
       <Navbar />
       <main id="main-content" className="app-layout__main">
         <Outlet />

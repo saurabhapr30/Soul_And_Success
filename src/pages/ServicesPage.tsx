@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { SEOHead } from '@/components/ui';
 import { OptimizedImage } from '@/components/ui/OptimizedImage';
 import { Link } from 'react-router-dom';
@@ -18,6 +18,23 @@ import './HomePage.css';
 import './ServicesPage.css';
 
 export function ServicesPage() {
+  const introRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const intro = introRef.current;
+    const promo = intro?.closest('.app-layout')?.querySelector('.app-layout__promo');
+    if (!intro || !promo) return;
+
+    const updatePromoHeight = () => {
+      intro.style.setProperty('--services-promo-height', `${promo.getBoundingClientRect().height}px`);
+    };
+
+    updatePromoHeight();
+    const observer = new ResizeObserver(updatePromoHeight);
+    observer.observe(promo);
+    return () => observer.disconnect();
+  }, []);
+
   // Ensure we start at the top
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -31,20 +48,19 @@ export function ServicesPage() {
       />
 
       <div className="services-page">
-        {/* HERO SECTION */}
-        <section className="services-page__hero">
-          <OptimizedImage src={skyImage} alt="Starry night sky silhouette" className="services-page__hero-img" priority={true} decoding="async" />
-        </section>
+        <section className="services-page__intro" ref={introRef}>
+          <div className="services-page__hero">
+            <OptimizedImage src={skyImage} alt="Starry night sky silhouette" className="services-page__hero-img" priority={true} decoding="async" />
+          </div>
 
-        {/* BANNER SECTION */}
-        <section className="services-page__banner">
-          <OptimizedImage src={bannerLeaves} alt="Botanical leaves background" className="services-page__banner-bg" loading="lazy" />
-          <div className="services-page__banner-overlay"></div>
-
-          <div className="services-page__banner-content">
-            <div className="services-page__banner-line"></div>
-            <h1 className="services-page__banner-title">My Services</h1>
-            <div className="services-page__banner-line"></div>
+          <div className="services-page__banner">
+            <OptimizedImage src={bannerLeaves} alt="" className="services-page__banner-bg" loading="eager" />
+            <div className="services-page__banner-overlay"></div>
+            <div className="services-page__banner-content">
+              <div className="services-page__banner-line"></div>
+              <h1 className="services-page__banner-title">My Services</h1>
+              <div className="services-page__banner-line"></div>
+            </div>
           </div>
         </section>
 

@@ -63,9 +63,6 @@ export function ContactPage() {
           style={{ '--contact-scale': scale } as CSSProperties}
         >
 
-          {/* Watermark */}
-          <div className="contact-page__watermark">Need Content </div>
-
           {/* Hero Row: Intro & Portrait */}
           <div className="contact-page__hero-row">
             {/* 3. Main Editorial Intro */}

@@ -39,26 +39,6 @@
     display: contents;
   }
 
-  /* 4. Watermark */
-  .contact-page__watermark {
-    position: absolute;
-    left: 323px;
-    top: 212px;
-    width: 915px;
-    height: 220px;
-    font-family: var(--font-body);
-    font-size: 96px;
-    font-weight: 500;
-    line-height: 48px;
-    letter-spacing: -0.72px;
-    text-transform: capitalize;
-    color: #FF0707;
-    opacity: 0.24;
-    z-index: 1;
-    display: flex;
-    align-items: flex-start;
-  }
-
   /* 1. Portrait */
   .contact-page__portrait {
     position: absolute;
@@ -288,10 +268,6 @@
     margin: 0 auto;
     gap: 28px;
     box-sizing: border-box;
-  }
-
-  .contact-page__watermark {
-    display: none;
   }
 
   .contact-page__hero-row {

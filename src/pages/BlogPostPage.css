@@ -1,0 +1,50 @@
+.blog-post__container {
+  width: calc(100% - 2 * clamp(16px, 4vw, 24px));
+  max-width: 800px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.blog-post__header {
+  margin-bottom: var(--space-10);
+  text-align: center;
+}
+
+.blog-post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: var(--space-4);
+}
+
+.blog-post__cover {
+  margin-bottom: var(--space-10);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.blog-post__cover img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.blog-content-html {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-x: auto;
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.blog-content-html :where(img, video, iframe, canvas, svg) {
+  max-inline-size: 100%;
+}
+
+.blog-content-html pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
