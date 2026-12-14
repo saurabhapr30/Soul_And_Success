@@ -102,7 +102,7 @@ export function BlogPostPage() {
               </span>
             </div>
 
-            <h1 className="text-display-lg" style={{ marginBottom: 'var(--space-4)', lineHeight: 1.2 }}>{post.title}</h1>
+            <h1 className="blog-post__title">{post.title}</h1>
             
             {post.excerpt && (
               <p className="text-body-lg" style={{ color: 'var(--color-text-secondary)', fontSize: '1.25rem', lineHeight: 1.6 }}>
